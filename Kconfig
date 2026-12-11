@@ -2,6 +2,20 @@ menu "Zephyr Kernel"
 source "Kconfig.zephyr"
 endmenu
 
+menu "REED application"
+
+config REED_UDP_PORT
+	int "UDP listener port"
+	range 1 65535
+	default 1234
+	help
+	  UDP port the application listens on to confirm that packets reach the
+	  device. Each received datagram is logged in the DEBUG build. Send to it
+	  from another Thread device, for example with the OpenThread CLI:
+	  "udp open" followed by "udp send <ML-EID> 1234 hello".
+
 module = REED_APP
 module-str = REED application
 source "$(ZEPHYR_BASE)/subsys/logging/Kconfig.template.log_config"
+
+endmenu
