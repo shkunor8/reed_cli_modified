@@ -1,0 +1,4 @@
+/* MEASURE build: console UART is not used. */
+&uart20 {
+	status = "disabled";
+};

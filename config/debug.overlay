@@ -1,0 +1,4 @@
+/* DEBUG build: keep the console UART for log output, but never receive on it. */
+&uart20 {
+	disable-rx;
+};
