@@ -29,6 +29,9 @@ The application listens for UDP on port 1234 (`CONFIG_REED_UDP_PORT`). From a CL
 on the same network:
 
 ```
+ot ifconfig up
+ot state # Confirm leader
+ot thread start
 ot udp open
 ot udp send <REED ML-EID> 1234 hello
 ```
