@@ -6,6 +6,8 @@ project(reed)
 
 target_sources(app PRIVATE
 	src/main.c
+	src/factory_reset.c
+	src/indicator.c
 	src/role_control.c
 	src/thread_state.c
 	src/udp_listener.c

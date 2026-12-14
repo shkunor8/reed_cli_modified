@@ -6,6 +6,7 @@
 #include <openthread/thread.h>
 #include <openthread/thread_ftd.h>
 
+#include "indicator.h"
 #include "role_control.h"
 
 LOG_MODULE_REGISTER(role_control, CONFIG_REED_APP_LOG_LEVEL);
@@ -14,6 +15,9 @@ LOG_MODULE_REGISTER(role_control, CONFIG_REED_APP_LOG_LEVEL);
 #define REED_HOLD_UPGRADE_THRESHOLD 1
 
 #define ROLE_TOGGLE_BUTTON_MSK DK_BTN1_MSK /* DK Button 0 */
+
+/* LED0 on/off time for the mode feedback blinks. */
+#define MODE_BLINK_MS 150
 
 static bool router_mode;
 static uint8_t default_upgrade_threshold;
@@ -105,7 +109,14 @@ static void on_button(uint32_t button_state, uint32_t has_changed)
 	router_mode = !router_mode;
 	apply_mode(instance);
 	openthread_mutex_unlock();
+
+	/* 1 blink: REED hold, 2 blinks: router mode. */
+	indicator_blink(router_mode ? 2 : 1, MODE_BLINK_MS, MODE_BLINK_MS);
 }
+
+static struct button_handler button_cb = {
+	.cb = on_button,
+};
 
 int role_control_init(void)
 {
@@ -129,11 +140,7 @@ int role_control_init(void)
 	apply_mode(instance);
 	openthread_mutex_unlock();
 
-	err = dk_buttons_init(on_button);
-	if (err) {
-		LOG_ERR("Failed to initialize buttons (%d)", err);
-		return err;
-	}
+	dk_button_handler_add(&button_cb);
 
 	LOG_INF("Press Button 0 to toggle REED hold / router mode");
 

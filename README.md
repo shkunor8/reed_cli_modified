@@ -13,8 +13,15 @@ not restored. Each press of **Button 0** toggles:
 - **Router mode**: default upgrade threshold; a child requests a router ID immediately.
 - **REED hold**: a router gives up its router role and reattaches as a child.
 
-The DEBUG build logs every mode and role change. The mode is not persistent: every reset
-starts in REED hold.
+After each press **LED0** blinks once (REED hold) or twice (router mode); it is off at all
+other times (`CONFIG_REED_LED_FEEDBACK`). The DEBUG build also logs every mode and role
+change. The mode is not persistent: every reset starts in REED hold.
+
+## Erasing the Thread settings (DK Button 1)
+
+Hold **Button 1** for 3 s (`CONFIG_REED_FACTORY_RESET_HOLD_MS`): LED0 blinks five times
+fast, the stored OpenThread settings (dataset, role, addresses) are erased and the device
+reboots with the dataset from `prj.conf`, as on first boot. Releasing earlier does nothing.
 
 ## Confirming received packets
 
@@ -47,9 +54,14 @@ west build -p -b nrf54l15dk/nrf54l15/cpuapp -d build_measure . -- \
   -DEXTRA_CONF_FILE=config/measure.conf -DEXTRA_DTC_OVERLAY_FILE=config/measure.overlay
 ```
 
+## Power measurements
+
+`tools/` has the host-side measurement script and setup steps (`tools/README.md`);
+results are kept in `measurements/`.
+
 ## Notes
 
 - The leader of the test network must use the same dataset as `prj.conf`
   (channel, PAN ID, extended PAN ID, network name, network key).
 - After first boot the dataset stored in settings takes precedence over `prj.conf`.
-  Erase the device when you change the dataset.
+  After changing the dataset, hold Button 1 for 3 s (or erase the device).

@@ -1,8 +1,11 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
+#include <dk_buttons_and_leds.h>
 #include <openthread.h>
 
+#include "factory_reset.h"
+#include "indicator.h"
 #include "role_control.h"
 #include "thread_state.h"
 #include "udp_listener.h"
@@ -19,6 +22,19 @@ int main(void)
 	 */
 	LOG_INF("REED power test application started");
 
+	err = dk_leds_init();
+	if (err) {
+		LOG_ERR("LEDs unavailable (%d)", err);
+	} else {
+		indicator_init();
+	}
+
+	/* Each module registers its own button handler. */
+	err = dk_buttons_init(NULL);
+	if (err) {
+		LOG_ERR("Buttons unavailable (%d)", err);
+	}
+
 	err = thread_state_init();
 	if (err) {
 		LOG_ERR("Thread state logging unavailable (%d)", err);
@@ -27,6 +43,11 @@ int main(void)
 	err = role_control_init();
 	if (err) {
 		LOG_ERR("Role control unavailable (%d)", err);
+	}
+
+	err = factory_reset_init();
+	if (err) {
+		LOG_ERR("Factory reset unavailable (%d)", err);
 	}
 
 	/* Start Thread with the stored dataset, or the prj.conf dataset on first boot. */

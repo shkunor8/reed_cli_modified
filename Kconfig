@@ -14,6 +14,24 @@ config REED_UDP_PORT
 	  from another Thread device, for example with the OpenThread CLI:
 	  "udp open" followed by "udp send <ML-EID> 1234 hello".
 
+config REED_LED_FEEDBACK
+	bool "LED0 feedback blinks"
+	default y
+	help
+	  Blink DK LED0 briefly when a button action is taken: once when Button 0
+	  selects REED hold, twice when it selects router mode, and five fast
+	  blinks before a settings wipe. LED0 is off at all other times, so it
+	  only adds current during the blinks. Disable to keep LED0 off always.
+
+config REED_FACTORY_RESET_HOLD_MS
+	int "Button 1 hold time to erase Thread settings in milliseconds"
+	range 500 30000
+	default 3000
+	help
+	  Holding DK Button 1 for this long erases the stored OpenThread settings
+	  (network dataset, role and addresses) and reboots, so the device starts
+	  again with the dataset from prj.conf.
+
 module = REED_APP
 module-str = REED application
 source "$(ZEPHYR_BASE)/subsys/logging/Kconfig.template.log_config"

@@ -12,8 +12,11 @@
  * - REED-hold mode: the threshold is set to 1 and, if the device is a router,
  *   it gives up the router role and reattaches as a child.
  *
+ * After each press LED0 blinks once for REED hold or twice for router mode.
+ *
  * Call after the OpenThread stack is initialized and before it is started
  * with openthread_run(), so that REED-hold mode applies from the first attach.
+ * Requires dk_buttons_init() and indicator_init() to have been called.
  *
  * @retval 0 on success, negative errno otherwise.
  */
